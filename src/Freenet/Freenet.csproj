@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Freenet reference node (fred), ported from Java to C# / .NET 10.
+    One assembly mirrors the single freenet.jar: the Java packages reference each
+    other cyclically (support <-> config <-> l10n <-> node), so splitting them into
+    separate assemblies would require redesign rather than conversion.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Freenet</RootNamespace>
+    <AssemblyName>Freenet</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Obsolete members are kept on purpose: the Java API marks them @Deprecated but still exposes them. -->
+    <NoWarn>$(NoWarn);CS0618;CS0612;CA1416</NoWarn>
+    <Version>0.7.5</Version>
+    <Product>Freenet</Product>
+    <Company>freenetproject.org</Company>
+    <Copyright>GNU General Public License v2 or later</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Freenet.Tests" />
+  </ItemGroup>
+
+  <!--
+    Resources keep their Java classpath names (e.g. "freenet/l10n/freenet.l10n.en.properties")
+    so lookups by path work exactly as getResourceAsStream did.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\**\*">
+      <WithCulture>false</WithCulture>
+      <LogicalName>$([System.String]::Copy('%(RecursiveDir)%(Filename)%(Extension)').Replace('\','/'))</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

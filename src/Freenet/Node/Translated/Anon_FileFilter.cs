@@ -1,0 +1,61 @@
+using Freenet.Keys;
+using Freenet.Node;
+using Freenet.Client;
+using Freenet.Client.Events;
+using Freenet.Support.Api;
+using Freenet.Support.IO;
+using Freenet.Support.Mathematics;
+using Freenet.Support.Transport.IP;
+using Freenet.Store;
+using Freenet.Crypt;
+using Freenet.Client.Async;
+using Freenet.IO;
+using Freenet.IO.Comm;
+using Freenet.IO.Xfer;
+using Freenet.Config;
+using Freenet.L10n;
+using Freenet.Node.UserAlerts;
+using Freenet.Node.Stats;
+using Freenet.Node.Probe;
+using Freenet.Client.Filter;
+using Freenet.Store.Caching;
+using Freenet.Pluginmanager;
+using Freenet.Node.Diagnostics;
+using Freenet.Node.Diagnostics.Threads;
+using Freenet.Clients.Http;
+using Freenet.Clients.Fcp;
+using Freenet.Node.Updater;
+using Freenet.Clients.Http.Bookmark;
+using Freenet.Clients.Http.Wizardsteps;
+using Freenet.Support.Compress;
+using Freenet.Crypt.Ciphers;
+using Freenet.Store.SaltedHash;
+using Freenet.Clients.Http.Complexhtmlnodes;
+using Freenet.Support.Transport.IP;
+using Freenet.Store.Caching;
+using Freenet.Clients.Http.Updateableelements;
+using Freenet.Clients.Http.Ajaxpush;
+using Freenet.Clients.Http.Geoip;
+using Freenet.Clients.Http.Utils;
+using static Freenet.Node.Stats.DataStoreKeyType;
+using static Freenet.Node.Stats.DataStoreType;
+using static Freenet.Support.IO.DatastoreUtil;
+using static Freenet.Compat.TimeUnit;
+using FRIEND_TRUST = Freenet.Node.DarknetPeerNode.FRIEND_TRUST;
+using FRIEND_VISIBILITY = Freenet.Node.DarknetPeerNode.FRIEND_VISIBILITY;
+using INodeDispatcherCallback = Freenet.Node.NodeDispatcher.INodeDispatcherCallback;
+using ConnectionType = Freenet.Node.OpennetManager.ConnectionType;
+using NETWORK_THREAT_LEVEL = Freenet.Node.SecurityLevels.NETWORK_THREAT_LEVEL;
+using PHYSICAL_THREAT_LEVEL = Freenet.Node.SecurityLevels.PHYSICAL_THREAT_LEVEL;
+using System.Text;
+using Freenet.Compat;
+using Freenet.Support.IO;
+using Freenet.L10n;
+using Freenet.Support;
+
+namespace Freenet.Node;
+
+public partial class Anon_FileFilter : IFileFilter {
+	public Func<FileInfo, bool> accept_;
+	public virtual bool Accept(FileInfo p0) { return accept_.Invoke(p0); }
+}
