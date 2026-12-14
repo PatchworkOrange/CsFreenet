@@ -1,4 +1,4 @@
-A freenet (FRED) in C# .ney 10 Core
+A freenet (FRED) in C# .net 10 Core
 
 It runs fast without the resource hogginess of Javas JVM
 Java is asesome just not a fan of the JVM.
