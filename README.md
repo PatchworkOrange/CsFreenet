@@ -11,4 +11,4 @@ Just close launcher to exit
 
 
 I hope you enjoy, 
-If not that is fine too. my nad sorry :)
+If not that is fine too. my bad sorry :)
